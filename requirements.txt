@@ -1,0 +1,5 @@
+# Optional: only the PostgreSQL 16 exclusion store needs these. The matching core and
+# its unit suite run on the standard library alone.
+SQLAlchemy>=2.0,<3
+alembic>=1.13,<2
+psycopg[binary]>=3.1,<4

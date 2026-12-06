@@ -1,0 +1,122 @@
+[
+  {
+    "company_id": "M01",
+    "name": "虚构科技一号（不存在的公司）",
+    "industry_tags": ["software", "ai"],
+    "qualifications": ["hi_tech"],
+    "region_code": "310105",
+    "company_size": "small",
+    "subscribed_policy_types": ["subsidy", "tax"],
+    "personalization_opt_out": false,
+    "membership_status": "active",
+    "manager_id": "mgr-01"
+  },
+  {
+    "company_id": "M02",
+    "name": "虚构制造二号（不存在的公司）",
+    "industry_tags": ["manufacturing"],
+    "qualifications": ["iso9001"],
+    "region_code": "310115",
+    "company_size": "medium",
+    "subscribed_policy_types": ["subsidy"],
+    "personalization_opt_out": false,
+    "membership_status": "active",
+    "manager_id": "mgr-02"
+  },
+  {
+    "company_id": "M03",
+    "name": "虚构能源三号（不存在的公司）",
+    "industry_tags": ["energy"],
+    "qualifications": ["iso14001", "hi_tech"],
+    "region_code": "320102",
+    "company_size": "large",
+    "subscribed_policy_types": ["tax", "land"],
+    "personalization_opt_out": false,
+    "membership_status": "active",
+    "manager_id": "mgr-03"
+  },
+  {
+    "company_id": "M04",
+    "name": "虚构医疗四号（不存在的公司）",
+    "industry_tags": ["healthcare"],
+    "qualifications": ["gmp"],
+    "region_code": "110105",
+    "company_size": "medium",
+    "subscribed_policy_types": ["subsidy", "talent"],
+    "personalization_opt_out": false,
+    "membership_status": "active",
+    "manager_id": "mgr-04"
+  },
+  {
+    "company_id": "M05",
+    "name": "虚构贸易五号（不存在的公司）",
+    "industry_tags": ["trade"],
+    "qualifications": [],
+    "region_code": "440305",
+    "company_size": "small",
+    "subscribed_policy_types": ["subsidy"],
+    "personalization_opt_out": true,
+    "membership_status": "active",
+    "manager_id": "mgr-05"
+  },
+  {
+    "company_id": "M06",
+    "name": "虚构教育六号（不存在的公司）",
+    "industry_tags": ["education", "software"],
+    "qualifications": ["hi_tech"],
+    "region_code": "310104",
+    "company_size": "small",
+    "subscribed_policy_types": ["talent"],
+    "personalization_opt_out": false,
+    "membership_status": "active",
+    "manager_id": "mgr-06"
+  },
+  {
+    "company_id": "M07",
+    "name": "虚构物流七号（不存在的公司）",
+    "industry_tags": ["logistics"],
+    "qualifications": ["a_eo"],
+    "region_code": "310101",
+    "company_size": "large",
+    "subscribed_policy_types": ["land"],
+    "personalization_opt_out": false,
+    "membership_status": "active",
+    "manager_id": "mgr-07"
+  },
+  {
+    "company_id": "M08",
+    "name": "虚构农业八号（不存在的公司）",
+    "industry_tags": ["agriculture"],
+    "qualifications": [],
+    "region_code": "370102",
+    "company_size": "small",
+    "subscribed_policy_types": ["subsidy"],
+    "personalization_opt_out": false,
+    "membership_status": "expired",
+    "manager_id": "mgr-08"
+  },
+  {
+    "company_id": "M09",
+    "name": "虚构金融九号（不存在的公司）",
+    "industry_tags": ["finance", "software"],
+    "qualifications": ["iso27001"],
+    "region_code": "110108",
+    "company_size": "large",
+    "subscribed_policy_types": ["tax"],
+    "personalization_opt_out": false,
+    "membership_status": "active",
+    "manager_id": "mgr-09"
+  },
+  {
+    "company_id": "M10",
+    "name": "虚构文创十号（不存在的公司）",
+    "industry_tags": ["culture", "software"],
+    "qualifications": ["hi_tech"],
+    "region_code": "310110",
+    "company_size": "micro",
+    "subscribed_policy_types": ["talent", "subsidy"],
+    "personalization_opt_out": false,
+    "membership_status": "active",
+    "manager_id": "mgr-10"
+  }
+]

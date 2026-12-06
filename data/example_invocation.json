@@ -1,0 +1,5 @@
+{
+  "item_id": "I01",
+  "title": "Match I01 through the CLI",
+  "help": "python3 -m app.matching.cli match --item I01 [--exclude M01] [--json]"
+}

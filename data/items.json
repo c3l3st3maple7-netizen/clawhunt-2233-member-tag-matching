@@ -1,0 +1,52 @@
+[
+  {
+    "item_id": "I01",
+    "title": "虚构市软件企业研发补贴（示例条目一）",
+    "industry_tags": ["software"],
+    "required_qualifications": ["hi_tech"],
+    "region_level": "city",
+    "region_code": "310100",
+    "policy_type": "subsidy",
+    "target_company_sizes": ["small", "micro"]
+  },
+  {
+    "item_id": "I02",
+    "title": "虚构全国高新技术企业税收优惠（示例条目二）",
+    "industry_tags": ["software", "manufacturing", "energy"],
+    "required_qualifications": ["hi_tech"],
+    "region_level": "national",
+    "region_code": null,
+    "policy_type": "tax",
+    "target_company_sizes": ["small", "medium", "large"]
+  },
+  {
+    "item_id": "I03",
+    "title": "虚构市人才引进支持（示例条目三）",
+    "industry_tags": ["software", "finance", "education"],
+    "required_qualifications": [],
+    "region_level": "city",
+    "region_code": "110100",
+    "policy_type": "talent",
+    "target_company_sizes": ["medium", "large"]
+  },
+  {
+    "item_id": "I04",
+    "title": "虚构省制造业数字化转型补贴（示例条目四）",
+    "industry_tags": ["manufacturing", "logistics"],
+    "required_qualifications": ["iso9001"],
+    "region_level": "province",
+    "region_code": "440000",
+    "policy_type": "subsidy",
+    "target_company_sizes": ["small", "medium"]
+  },
+  {
+    "item_id": "I05",
+    "title": "虚构区绿色低碳专项（示例条目五）",
+    "industry_tags": ["energy", "manufacturing", "logistics"],
+    "required_qualifications": [],
+    "region_level": "district",
+    "region_code": "310115",
+    "policy_type": "land",
+    "target_company_sizes": ["medium", "large"]
+  }
+]

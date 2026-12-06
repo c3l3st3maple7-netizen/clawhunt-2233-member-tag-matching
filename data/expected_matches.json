@@ -1,0 +1,181 @@
+{
+  "I01": {
+    "matches": [
+      {
+        "company_id": "M01",
+        "score": 100,
+        "relevance": "high_relevance",
+        "matched_tags": {
+          "industry": ["software"],
+          "qualification": ["hi_tech"],
+          "region": ["city:310100"],
+          "company_size": ["small"],
+          "policy_type": ["subsidy"]
+        }
+      },
+      {
+        "company_id": "M10",
+        "score": 100,
+        "relevance": "high_relevance",
+        "matched_tags": {
+          "industry": ["software"],
+          "qualification": ["hi_tech"],
+          "region": ["city:310100"],
+          "company_size": ["micro"],
+          "policy_type": ["subsidy"]
+        }
+      },
+      {
+        "company_id": "M06",
+        "score": 95,
+        "relevance": "high_relevance",
+        "matched_tags": {
+          "industry": ["software"],
+          "qualification": ["hi_tech"],
+          "region": ["city:310100"],
+          "company_size": ["small"]
+        }
+      }
+    ],
+    "excluded": [
+      {"company_id": "M02", "reason": "qualification_missing"},
+      {"company_id": "M03", "reason": "region_mismatch"},
+      {"company_id": "M04", "reason": "region_mismatch"},
+      {"company_id": "M05", "reason": "personalization_opt_out"},
+      {"company_id": "M07", "reason": "qualification_missing"},
+      {"company_id": "M08", "reason": "membership_not_active"},
+      {"company_id": "M09", "reason": "region_mismatch"}
+    ]
+  },
+  "I02": {
+    "matches": [
+      {
+        "company_id": "M01",
+        "score": 100,
+        "relevance": "high_relevance",
+        "matched_tags": {
+          "industry": ["software"],
+          "qualification": ["hi_tech"],
+          "region": ["national"],
+          "company_size": ["small"],
+          "policy_type": ["tax"]
+        }
+      },
+      {
+        "company_id": "M03",
+        "score": 100,
+        "relevance": "high_relevance",
+        "matched_tags": {
+          "industry": ["energy"],
+          "qualification": ["hi_tech"],
+          "region": ["national"],
+          "company_size": ["large"],
+          "policy_type": ["tax"]
+        }
+      },
+      {
+        "company_id": "M06",
+        "score": 95,
+        "relevance": "high_relevance",
+        "matched_tags": {
+          "industry": ["software"],
+          "qualification": ["hi_tech"],
+          "region": ["national"],
+          "company_size": ["small"]
+        }
+      },
+      {
+        "company_id": "M10",
+        "score": 85,
+        "relevance": "high_relevance",
+        "matched_tags": {
+          "industry": ["software"],
+          "qualification": ["hi_tech"],
+          "region": ["national"]
+        }
+      }
+    ],
+    "excluded": [
+      {"company_id": "M02", "reason": "qualification_missing"},
+      {"company_id": "M04", "reason": "qualification_missing"},
+      {"company_id": "M05", "reason": "personalization_opt_out"},
+      {"company_id": "M07", "reason": "qualification_missing"},
+      {"company_id": "M08", "reason": "membership_not_active"},
+      {"company_id": "M09", "reason": "qualification_missing"}
+    ]
+  },
+  "I03": {
+    "matches": [
+      {
+        "company_id": "M09",
+        "score": 95,
+        "relevance": "high_relevance",
+        "matched_tags": {
+          "industry": ["finance", "software"],
+          "region": ["city:110100"],
+          "company_size": ["large"]
+        }
+      },
+      {
+        "company_id": "M04",
+        "score": 60,
+        "relevance": "suggested",
+        "matched_tags": {
+          "region": ["city:110100"],
+          "company_size": ["medium"],
+          "policy_type": ["talent"]
+        }
+      }
+    ],
+    "excluded": [
+      {"company_id": "M01", "reason": "region_mismatch"},
+      {"company_id": "M02", "reason": "region_mismatch"},
+      {"company_id": "M03", "reason": "region_mismatch"},
+      {"company_id": "M05", "reason": "personalization_opt_out"},
+      {"company_id": "M06", "reason": "region_mismatch"},
+      {"company_id": "M07", "reason": "region_mismatch"},
+      {"company_id": "M08", "reason": "membership_not_active"},
+      {"company_id": "M10", "reason": "region_mismatch"}
+    ]
+  },
+  "I04": {
+    "matches": [],
+    "excluded": [
+      {"company_id": "M01", "reason": "region_mismatch"},
+      {"company_id": "M02", "reason": "region_mismatch"},
+      {"company_id": "M03", "reason": "region_mismatch"},
+      {"company_id": "M04", "reason": "region_mismatch"},
+      {"company_id": "M05", "reason": "personalization_opt_out"},
+      {"company_id": "M06", "reason": "region_mismatch"},
+      {"company_id": "M07", "reason": "region_mismatch"},
+      {"company_id": "M08", "reason": "membership_not_active"},
+      {"company_id": "M09", "reason": "region_mismatch"},
+      {"company_id": "M10", "reason": "region_mismatch"}
+    ]
+  },
+  "I05": {
+    "matches": [
+      {
+        "company_id": "M02",
+        "score": 95,
+        "relevance": "high_relevance",
+        "matched_tags": {
+          "industry": ["manufacturing"],
+          "region": ["district:310115"],
+          "company_size": ["medium"]
+        }
+      }
+    ],
+    "excluded": [
+      {"company_id": "M01", "reason": "region_mismatch"},
+      {"company_id": "M03", "reason": "region_mismatch"},
+      {"company_id": "M04", "reason": "region_mismatch"},
+      {"company_id": "M05", "reason": "personalization_opt_out"},
+      {"company_id": "M06", "reason": "region_mismatch"},
+      {"company_id": "M07", "reason": "region_mismatch"},
+      {"company_id": "M08", "reason": "membership_not_active"},
+      {"company_id": "M09", "reason": "region_mismatch"},
+      {"company_id": "M10", "reason": "region_mismatch"}
+    ]
+  }
+}

@@ -1,0 +1,81 @@
+PostgreSQL 16.4 verification — 2026-12-06 22:31 KST
+
+Environment
+  server   PostgreSQL 16.4 (x86_64-pc-linux-gnu)
+  host     127.0.0.1:55473 over TCP, user intel
+  auth     host all all 127.0.0.1/32 scram-sha-256 (password_encryption = scram-sha-256)
+  database intel2233, built by this run (alembic upgrade head)
+  python   Python 3.12.16
+
+
+== Python
+3.12.16 sqlalchemy 2.1.10 alembic 1.20.1
+
+== PostgreSQL server
+                                               version                                               
+-----------------------------------------------------------------------------------------------------
+ PostgreSQL 16.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+(1 row)
+
+   host    | port  | current_user 
+-----------+-------+--------------
+ 127.0.0.1 | 55473 | intel
+(1 row)
+
+
+== alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_manual_exclusion, create intel_match_manual_exclusion
+
+== schema
+                                                   Table "public.intel_match_manual_exclusion"
+   Column   |           Type           | Collation | Nullable |           Default           | Storage  | Compression | Stats target | Description 
+------------+--------------------------+-----------+----------+-----------------------------+----------+-------------+--------------+-------------
+ id         | uuid                     |           | not null | gen_random_uuid()           | plain    |             |              | 
+ org_id     | uuid                     |           | not null |                             | plain    |             |              | 
+ site_id    | uuid                     |           | not null |                             | plain    |             |              | 
+ item_id    | character varying(64)    |           | not null |                             | extended |             |              | 
+ company_id | character varying(64)    |           | not null |                             | extended |             |              | 
+ created_by | character varying(128)   |           | not null | 'system'::character varying | extended |             |              | 
+ created_at | timestamp with time zone |           | not null | now()                       | plain    |             |              | 
+ updated_at | timestamp with time zone |           | not null | now()                       | plain    |             |              | 
+ deleted_at | timestamp with time zone |           |          |                             | plain    |             |              | 
+Indexes:
+    "intel_match_manual_exclusion_pkey" PRIMARY KEY, btree (id)
+    "ix_intel_match_exclusion_item" btree (org_id, site_id, item_id)
+    "uq_intel_match_exclusion_active" UNIQUE, btree (org_id, site_id, item_id, company_id) WHERE deleted_at IS NULL
+Check constraints:
+    "ck_intel_match_exclusion_company_id" CHECK (length(company_id::text) > 0)
+    "ck_intel_match_exclusion_item_id" CHECK (length(item_id::text) > 0)
+Access method: heap
+
+
+== alembic check (models == migration)
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.schemas
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.tables
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.types
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.constraints
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.defaults
+INFO  [alembic.runtime.plugins] setting up autogenerate plugin alembic.autogenerate.comments
+No new upgrade operations detected.
+
+== alembic downgrade base
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running downgrade 0001_manual_exclusion -> , create intel_match_manual_exclusion
+0
+
+== alembic upgrade head (rebuild)
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001_manual_exclusion, create intel_match_manual_exclusion
+
+== pytest (full suite, PostgreSQL 16 store tests included)
+........................................................................ [ 76%]
+......................                                                   [100%]
+94 passed in 2.40s
+
+PostgreSQL verification complete.

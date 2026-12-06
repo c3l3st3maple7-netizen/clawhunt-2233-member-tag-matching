@@ -1,0 +1,58 @@
+# Test results — 2026-12-06 22:31 KST
+
+Fresh virtual environment (python3 -m venv), no cache, dependencies installed with
+`pip install -r requirements-dev.txt`. Python 3.12.16 on Linux x86_64.
+
+```
+alembic           1.20.1
+mypy              2.4.1
+psycopg           3.3.9
+psycopg-binary    3.3.9
+pytest            9.2.0
+ruff              0.17.6
+SQLAlchemy        2.1.10
+```
+
+## Lint — python3 -m ruff check .
+```
+All checks passed!
+```
+
+## Types — python3 -m mypy app
+```
+Success: no issues found in 13 source files
+```
+
+## Unit suite — python3 -m pytest -q
+
+The eight skipped tests are the PostgreSQL 16 store suite; they run only when
+TEST_DATABASE_URL is set (see docs/postgres-16-verification.txt and CI).
+```
+..............................................ssssssss.................. [ 76%]
+......................                                                   [100%]
+86 passed, 8 skipped in 1.24s
+```
+
+## Coverage of the acceptance criteria
+
+| Criterion | Test file |
+|---|---|
+| 1. 10 x 5 hand-computed scores | tests/test_fixture_matrix.py, tests/test_hand_calculation.py |
+| 2. city policy vs region | tests/test_region_rules.py |
+| 3. personalization_opt_out | tests/test_opt_out.py |
+| 4. manual removal not re-added | tests/test_manual_exclusion.py, tests/test_persistence_postgres.py |
+
+## PostgreSQL 16.4
+
+The full raw run (server version, SQLAlchemy/Alembic versions, alembic upgrade/downgrade/
+check, psql schema, pytest) is in docs/postgres-16-verification.txt:
+
+```
+ PostgreSQL 16.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
+No new upgrade operations detected.
+92 passed in 2.45s
+PostgreSQL verification complete.
+```
+
+Server was reached over TCP at 127.0.0.1:55473 with host SCRAM-SHA-256 authentication;
+the suite ran against the schema built by Alembic, not by create_all.
