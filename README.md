@@ -104,8 +104,9 @@ instead of guessing the intended border.
   new result list and writes nothing, so it cannot overwrite a stored match.
 * A company a reviewer removed is kept per item and is never added back by a later
   re-match - not after a tag change, not after a restart. Two stores implement the same
-  `ExclusionStore` contract: `ManualExclusionStore` (atomic JSON file, local runs) and
-  `SqlExclusionStore` (PostgreSQL 16). Removing the exclusion puts the company back.
+  `ExclusionStore` contract: `ManualExclusionStore` (atomic JSON file with an exclusive
+  lock and re-read before write, for local runs) and `SqlExclusionStore` (PostgreSQL 16,
+  transactions and a partial unique index). Removing the exclusion puts the company back.
 * The PostgreSQL table `intel_match_manual_exclusion` is created by Alembic
   (`migrations/versions/0001_create_manual_exclusion.py`) and follows the unified
   business columns: UUID `id`, `org_id`, `site_id`, `created_at`, `created_by`,

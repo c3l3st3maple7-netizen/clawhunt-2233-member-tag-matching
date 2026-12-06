@@ -1,4 +1,4 @@
-# Test results — 2026-12-06 22:36 KST
+# Test results — 2026-12-06 22:41 KST
 
 Fresh virtual environment (python3 -m venv), no cache, dependencies installed with
 `pip install -r requirements-dev.txt`. Python 3.12.16 on Linux x86_64.
@@ -28,9 +28,9 @@ Success: no issues found in 13 source files
 The eight skipped tests are the PostgreSQL 16 store suite; they run only when
 TEST_DATABASE_URL is set (see docs/postgres-16-verification.txt and CI).
 ```
-..............................................ssssssss.................. [ 76%]
-......................                                                   [100%]
-86 passed, 8 skipped in 1.34s
+...............................................ssssssss................. [ 75%]
+.......................                                                  [100%]
+87 passed, 8 skipped in 1.25s
 ```
 
 ## Coverage of the acceptance criteria
@@ -50,7 +50,7 @@ check, psql schema, pytest) is in docs/postgres-16-verification.txt:
 ```
  PostgreSQL 16.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
 No new upgrade operations detected.
-94 passed in 2.56s
+95 passed in 2.44s
 PostgreSQL verification complete.
 ```
 

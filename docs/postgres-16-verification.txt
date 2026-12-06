@@ -1,4 +1,4 @@
-PostgreSQL 16.4 verification — 2026-12-06 22:36 KST
+PostgreSQL 16.4 verification — 2026-12-06 22:41 KST
 
 Environment
   server   PostgreSQL 16.4 (x86_64-pc-linux-gnu)
@@ -74,8 +74,8 @@ INFO  [alembic.runtime.migration] Will assume transactional DDL.
 INFO  [alembic.runtime.migration] Running upgrade  -> 0001_manual_exclusion, create intel_match_manual_exclusion
 
 == pytest (full suite, PostgreSQL 16 store tests included)
-........................................................................ [ 76%]
-......................                                                   [100%]
-94 passed in 2.56s
+........................................................................ [ 75%]
+.......................                                                  [100%]
+95 passed in 2.44s
 
 PostgreSQL verification complete.

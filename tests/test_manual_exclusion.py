@@ -86,3 +86,13 @@ def test_match_item_reads_the_crm_snapshot_and_the_store(item_by_id, crm):
     crm.update_tags("M10", industry_tags=["software", "culture"], subscribed_policy_types=["subsidy"])
     again = match_item(item_by_id["I01"], crm, store=store)
     assert "M10" not in {m.company_id for m in again.matches}
+
+
+def test_two_store_instances_on_one_file_do_not_lose_a_removal(tmp_path):
+    """A reviewer and a re-match can hold separate store objects on the same file."""
+    path = tmp_path / "ex.json"
+    first, second = ManualExclusionStore(path), ManualExclusionStore(path)
+    first.add("I01", "M01")
+    second.add("I01", "M02")
+    assert first.for_item("I01") == {"M01", "M02"}
+    assert second.for_item("I01") == {"M01", "M02"}
