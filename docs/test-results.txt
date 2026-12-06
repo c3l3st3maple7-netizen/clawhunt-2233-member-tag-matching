@@ -1,4 +1,4 @@
-# Test results — 2026-12-06 22:31 KST
+# Test results — 2026-12-06 22:36 KST
 
 Fresh virtual environment (python3 -m venv), no cache, dependencies installed with
 `pip install -r requirements-dev.txt`. Python 3.12.16 on Linux x86_64.
@@ -30,7 +30,7 @@ TEST_DATABASE_URL is set (see docs/postgres-16-verification.txt and CI).
 ```
 ..............................................ssssssss.................. [ 76%]
 ......................                                                   [100%]
-86 passed, 8 skipped in 1.24s
+86 passed, 8 skipped in 1.34s
 ```
 
 ## Coverage of the acceptance criteria
@@ -50,7 +50,7 @@ check, psql schema, pytest) is in docs/postgres-16-verification.txt:
 ```
  PostgreSQL 16.4 on x86_64-pc-linux-gnu, compiled by gcc (Ubuntu 7.5.0-3ubuntu1~18.04) 7.5.0, 64-bit
 No new upgrade operations detected.
-92 passed in 2.45s
+94 passed in 2.56s
 PostgreSQL verification complete.
 ```
 

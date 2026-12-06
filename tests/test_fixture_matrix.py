@@ -22,15 +22,18 @@ def test_matrix_covers_all_five_items_and_ten_companies(run_item, members, items
         result = run_item(item.item_id)
         seen |= {m.company_id for m in result.matches}
         seen |= {e.company_id for e in result.excluded}
+    # M04 appears in the matrix as an exclusion on other items; on I03 it is below the bar.
     assert seen == {m.company_id for m in members}
     assert len(items) == 5 and len(members) == 10
 
 
-def test_each_company_is_either_matched_or_excluded_once(run_item, items):
+def test_each_company_is_accounted_for_exactly_once(run_item, items):
     for item in items:
         result = run_item(item.item_id)
         ids = [m.company_id for m in result.matches] + [e.company_id for e in result.excluded]
-        assert len(ids) == len(set(ids)) == 10, item.item_id
+        # A surviving member below the 60 bar is not returned, but is counted.
+        assert len(ids) == len(set(ids)), item.item_id
+        assert len(ids) + result.below_threshold == 10, item.item_id
 
 
 def test_results_are_sorted_by_score_then_company_id(run_item):
@@ -55,11 +58,11 @@ def test_high_relevance_and_suggested_bands_are_reported(run_item):
         ("M06", 95, "high_relevance"),
         ("M10", 85, "high_relevance"),  # exactly on the 85 boundary
     ]
-    i03 = run_item("I03")
+    i03 = run_item("I03")  # the item constrains no qualification: at most 75 is reachable
     assert [(m.company_id, m.score, m.relevance) for m in i03.matches] == [
-        ("M09", 95, "high_relevance"),
-        ("M04", 60, "suggested"),  # exactly on the 60 boundary
+        ("M09", 70, "suggested"),
     ]
+    assert i03.below_threshold == 1  # M04 scores 35 and is not a suggestion
 
 
 def test_an_item_with_no_surviving_member_returns_an_empty_list(run_item):

@@ -1,8 +1,9 @@
 # Scoring rule table
 
-Total 100 points per member. A dimension the item does not constrain awards its
-full points (nothing to fail). Bands: score >= 85 is `high_relevance`, score >= 60 is `suggested`,
-anything lower is `low` and still shown to the member manager.
+Total 100 points per member. Points are earned by a hit only: a dimension the item
+does not constrain has nothing to hit and awards 0, so an item reaches 100 only when it
+constrains all five dimensions. Bands: score >= 85 is `high_relevance`, score >= 60 is `suggested`,
+anything lower is not returned as a suggestion (`below_threshold`).
 
 Tags are compared after whitespace and case normalisation; `matched_tags` shows the
 item's own spelling. Every dimension's points are kept with the match, so the review

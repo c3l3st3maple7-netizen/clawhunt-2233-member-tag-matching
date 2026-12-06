@@ -29,10 +29,11 @@ def render_rule_table() -> str:
     lines = [
         "# Scoring rule table",
         "",
-        f"Total {TOTAL_POINTS} points per member. A dimension the item does not constrain awards its",
-        "full points (nothing to fail). Bands: score >= "
+        f"Total {TOTAL_POINTS} points per member. Points are earned by a hit only: a dimension the item",
+        "does not constrain has nothing to hit and awards 0, so an item reaches 100 only when it",
+        "constrains all five dimensions. Bands: score >= "
         f"{HIGH_RELEVANCE_AT} is `high_relevance`, score >= {SUGGESTED_AT} is `suggested`,",
-        "anything lower is `low` and still shown to the member manager.",
+        "anything lower is not returned as a suggestion (`below_threshold`).",
         "",
         "Tags are compared after whitespace and case normalisation; `matched_tags` shows the",
         "item's own spelling. Every dimension's points are kept with the match, so the review",
@@ -78,6 +79,11 @@ def render_item(result: MatchResult) -> str:
             )
     if result.truncated:
         lines += ["", f"_{result.truncated} further members did not fit the 30-row limit._"]
+    if result.below_threshold:
+        lines += [
+            "",
+            f"_{result.below_threshold} member(s) passed the filters but scored below 60 and are not shown._",
+        ]
     lines += [
         "",
         f"Excluded: {len(result.excluded)} — "
@@ -91,8 +97,8 @@ def render_matrix(results: list[MatchResult]) -> str:
     lines = [
         "# Match matrix (fixtures)",
         "",
-        "Points per dimension, summed to the score. A member below the 60 bar is kept and",
-        "labelled `low`; a hard filter removes the member entirely (listed under the item).",
+        "Points per dimension, summed to the score: only a hit earns its points. A member",
+        "below the 60 bar is counted but not shown; a hard filter removes it entirely.",
         "",
     ]
     for result in results:

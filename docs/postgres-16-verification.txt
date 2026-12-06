@@ -1,4 +1,4 @@
-PostgreSQL 16.4 verification — 2026-12-06 22:31 KST
+PostgreSQL 16.4 verification — 2026-12-06 22:36 KST
 
 Environment
   server   PostgreSQL 16.4 (x86_64-pc-linux-gnu)
@@ -76,6 +76,6 @@ INFO  [alembic.runtime.migration] Running upgrade  -> 0001_manual_exclusion, cre
 == pytest (full suite, PostgreSQL 16 store tests included)
 ........................................................................ [ 76%]
 ......................                                                   [100%]
-94 passed in 2.40s
+94 passed in 2.56s
 
 PostgreSQL verification complete.

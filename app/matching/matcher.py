@@ -9,9 +9,11 @@ in the result and the reason is recorded once:
     4. region mismatch (province / city / district items only)
     5. a required qualification the member does not hold
 
-Scoring then runs on what is left; matches are sorted by score (desc), then by company
-id for a stable order, and the first ``MAX_MATCHES`` (30) are kept. The count that did
-not fit is reported as ``truncated`` so the UI can say "30 of 34".
+Scoring then runs on what is left, and only a real hit earns its points. A member that
+scores below the suggested bar (60) is not a suggestion: it is counted as
+``below_threshold`` and not returned in ``matches``. Matches are sorted by score (desc),
+then by company id for a stable order, and the first ``MAX_MATCHES`` (30) are kept. The
+count that did not fit is reported as ``truncated`` so the UI can say "30 of 34".
 
 A paged CRM read can repeat a company at a cursor boundary. Only the last row for a
 company id is used (the later row is the fresher one), and the number of repeats is
@@ -35,7 +37,7 @@ from .models import (
     RegionLevel,
 )
 from .region import describe, region_matches
-from .scoring import normalize_tag, relevance, score
+from .scoring import SUGGESTED_AT, normalize_tag, relevance, score
 
 MAX_MATCHES = 30
 
@@ -130,8 +132,10 @@ def match_members(
         )
 
     ranked.sort(key=lambda m: (-m.score, m.company_id))
-    result.matches = ranked[:MAX_MATCHES]
-    result.truncated = max(0, len(ranked) - MAX_MATCHES)
+    suggested = [match for match in ranked if match.score >= SUGGESTED_AT]
+    result.matches = suggested[:MAX_MATCHES]
+    result.truncated = max(0, len(suggested) - MAX_MATCHES)
+    result.below_threshold = len(ranked) - len(suggested)
     result.excluded.sort(key=lambda e: e.company_id)
     return result
 
@@ -142,7 +146,11 @@ def match_all(
     *,
     manual_exclusions: dict[str, set[str]] | None = None,
 ) -> list[MatchResult]:
-    """One result per item, sharing the same member snapshot (re-tagging reruns this)."""
+    """One result per item, sharing the same member snapshot (re-tagging reruns this).
+
+    Read-only: it returns a new list of results and writes nothing - no store and no
+    database is touched - so a bulk re-score cannot overwrite stored matches.
+    """
     exclusions = manual_exclusions or {}
     return [
         match_members(item, members, manual_exclusions=exclusions.get(item.item_id, set()))

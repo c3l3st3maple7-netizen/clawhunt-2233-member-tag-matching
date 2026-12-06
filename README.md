@@ -44,22 +44,22 @@ total - that is the same arithmetic a reviewer redoes by hand.
 | policy_type | 5 | member subscribes to the policy type |
 | **total** | **100** | |
 
-A dimension the item does not constrain (no industry tags, no required qualification, no
-size list, no policy type) awards its **full points**: the item states no requirement, so
-there is nothing a member can fail (an empty requirement is satisfied by everyone). Each
-dimension keeps its points and what matched (`dimensions` / `matched_tags`), so the
-review screen explains a score without recomputing it. Tags are compared after
-whitespace and case normalisation; the label kept in `matched_tags` is the item's own
-spelling.
+Points are earned by a **hit** only, as the rule table states. A dimension the item does
+not constrain (no industry tags, no required qualification, no size list, no policy type)
+has nothing to hit and awards **0**, so an item reaches 100 only when it constrains all
+five dimensions. Each dimension keeps its points and what matched (`dimensions` /
+`matched_tags`), so the review screen explains a score without recomputing it. Tags are
+compared after whitespace and case normalisation; the label kept in `matched_tags` is
+the item's own spelling.
 
-Bands: `score >= 85` → `high_relevance`, `score >= 60` → `suggested`, below 60 → `low`.
-A low match is still listed (the workbench shows it as weak) unless a hard filter removed
-it; `MatchResult.suggested` returns every match at or above 60 - `high_relevance` is the
-stronger half of the suggested band - and `high_relevance` / `low_relevance` give the
-narrower lists. At most **30** companies are kept per item, highest score first, ties
-broken by company id; the number that did not fit is reported as `truncated` so the UI
-can say "30 of 34". A company repeated by a paged CRM read is scored once (the last row
-wins) and the repeat count is reported as `duplicate_members`.
+Bands: `score >= 85` → `high_relevance`, `score >= 60` → `suggested`. A member below 60 is
+not a suggestion: it is counted as `below_threshold` and **not returned** in `matches`, so
+the employee view only ever shows companies worth looking at. `MatchResult.suggested`
+returns the returned matches (high_relevance is the stronger half of that band) and
+`high_relevance` gives the narrower list. At most **30** companies are kept per item,
+highest score first, ties broken by company id; the number that did not fit is reported
+as `truncated` so the UI can say "30 of 34". A company repeated by a paged CRM read is
+scored once (the last row wins) and the repeat count is reported as `duplicate_members`.
 
 ## Hard filters, in order
 
@@ -100,7 +100,8 @@ instead of guessing the intended border.
 
 * A CRM re-tagging is just another `list_members()` call: `match_all(items, members)`
   re-scores everything from the new snapshot (`crm.StubCrmClient.update_tags` is the
-  test stand-in for the CRM write).
+  test stand-in for the CRM write). `match_all` is a read-only convenience: it returns a
+  new result list and writes nothing, so it cannot overwrite a stored match.
 * A company a reviewer removed is kept per item and is never added back by a later
   re-match - not after a tag change, not after a restart. Two stores implement the same
   `ExclusionStore` contract: `ManualExclusionStore` (atomic JSON file, local runs) and
@@ -152,7 +153,8 @@ unreadable boolean or an unknown `company_size` names the company and field in a
 ## Verification
 
 * `docs/test-results.txt` - the exact commands and raw output of the lint, type, unit and
-  PostgreSQL 16.4 runs, with the environment.
+  PostgreSQL 16.4 runs, with the environment; `docs/postgres-16-verification.txt` is the
+  raw PostgreSQL run (version, migration round trip, psql schema, suite).
 * `.github/workflows/ci.yml` - lint/types/unit tests on Python 3.11 and 3.12, and a
   `pgvector/pgvector:pg16` job that runs the Alembic migration up/down, `alembic check`
   and the full suite (including the PostgreSQL store tests).

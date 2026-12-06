@@ -245,6 +245,10 @@ class MatchResult:
     matches: list[Match] = field(default_factory=list)
     excluded: list[Excluded] = field(default_factory=list)
     truncated: int = 0
+    # Members that passed the hard filters but scored below the 60 suggested bar. They
+    # are not suggestions, so they are not returned in ``matches``; the count keeps the
+    # workbench honest about how many were considered and left out.
+    below_threshold: int = 0
     # Repeated company rows in the CRM snapshot (a pager boundary); only the last row
     # was used. Reported so a data problem stays visible instead of changing the count.
     duplicate_members: int = 0
@@ -256,22 +260,19 @@ class MatchResult:
             "matches": [m.as_dict() for m in self.matches],
             "excluded": [e.as_dict() for e in self.excluded],
             "truncated": self.truncated,
+            "below_threshold": self.below_threshold,
             "duplicate_members": self.duplicate_members,
         }
 
     @property
     def suggested(self) -> list[Match]:
-        """Every member at or above the suggested bar (60).
+        """Every returned member is at or above the suggested bar (60).
 
-        high_relevance (>= 85) is the stronger half of "suggested", so it is included
-        here as well; use ``high_relevance`` for the narrower list.
+        high_relevance (>= 85) is the stronger half of the suggested band, so it is
+        included here as well; use ``high_relevance`` for the narrower list.
         """
-        return [m for m in self.matches if m.relevance != "low"]
+        return list(self.matches)
 
     @property
     def high_relevance(self) -> list[Match]:
         return [m for m in self.matches if m.relevance == "high_relevance"]
-
-    @property
-    def low_relevance(self) -> list[Match]:
-        return [m for m in self.matches if m.relevance == "low"]

@@ -1,7 +1,7 @@
 # Match matrix (fixtures)
 
-Points per dimension, summed to the score. A member below the 60 bar is kept and
-labelled `low`; a hard filter removes the member entirely (listed under the item).
+Points per dimension, summed to the score: only a hit earns its points. A member
+below the 60 bar is counted but not shown; a hard filter removes it entirely.
 
 ### I01 · 虚构市软件企业研发补贴（示例条目一）
 
@@ -28,8 +28,9 @@ Excluded: 6 — M02=qualification_missing, M04=qualification_missing, M05=person
 
 | Company | Ind | Qual | Region | Size | Policy | Score | Relevance |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| M09 虚构金融九号（不存在的公司） | 40 | 25 | 20 | 10 | 0 | 95 | high_relevance |
-| M04 虚构医疗四号（不存在的公司） | 0 | 25 | 20 | 10 | 5 | 60 | suggested |
+| M09 虚构金融九号（不存在的公司） | 40 | 0 | 20 | 10 | 0 | 70 | suggested |
+
+_1 member(s) passed the filters but scored below 60 and are not shown._
 
 Excluded: 8 — M01=region_mismatch, M02=region_mismatch, M03=region_mismatch, M05=personalization_opt_out, M06=region_mismatch, M07=region_mismatch, M08=membership_not_active, M10=region_mismatch
 
@@ -43,6 +44,6 @@ Excluded: 10 — M01=region_mismatch, M02=region_mismatch, M03=region_mismatch, 
 
 | Company | Ind | Qual | Region | Size | Policy | Score | Relevance |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| M02 虚构制造二号（不存在的公司） | 40 | 25 | 20 | 10 | 0 | 95 | high_relevance |
+| M02 虚构制造二号（不存在的公司） | 40 | 0 | 20 | 10 | 0 | 70 | suggested |
 
 Excluded: 9 — M01=region_mismatch, M03=region_mismatch, M04=region_mismatch, M05=personalization_opt_out, M06=region_mismatch, M07=region_mismatch, M08=membership_not_active, M09=region_mismatch, M10=region_mismatch

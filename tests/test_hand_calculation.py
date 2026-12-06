@@ -46,7 +46,11 @@ def _norm(tag: object) -> str:
 
 
 def _oracle(item: dict, member: dict) -> tuple[str, int, dict]:
-    """Return ("match", score, dimension points) or ("excluded", 0, reason)."""
+    """Return (status, score, points-or-reason); status is match / below / excluded.
+
+    Points are earned by a hit only. A dimension the item does not constrain earns 0,
+    and a surviving member below 60 is a ``below`` result rather than a suggestion.
+    """
     if member["personalization_opt_out"]:
         return "excluded", 0, {"reason": "personalization_opt_out"}
     if member["membership_status"] != "active":
@@ -57,22 +61,26 @@ def _oracle(item: dict, member: dict) -> tuple[str, int, dict]:
     if any(_norm(q) not in held for q in item["required_qualifications"]):
         return "excluded", 0, {"reason": "qualification_missing"}
 
-    industry = WEIGHTS["industry"] if (
-        not item["industry_tags"]
-        or {_norm(t) for t in item["industry_tags"]} & {_norm(t) for t in member["industry_tags"]}
-    ) else 0
-    qualification = WEIGHTS["qualification"] if (
-        not item["required_qualifications"]
-        or all(_norm(q) in held for q in item["required_qualifications"])
-    ) else 0
+    industry = (
+        WEIGHTS["industry"]
+        if {_norm(t) for t in item["industry_tags"]} & {_norm(t) for t in member["industry_tags"]}
+        else 0
+    )
+    required = item["required_qualifications"]
+    qualification = (
+        WEIGHTS["qualification"]
+        if required and all(_norm(q) in held for q in required)
+        else 0
+    )
     region = WEIGHTS["region"] if _covers(item, member) else 0
-    company_size = WEIGHTS["company_size"] if (
-        not item["target_company_sizes"] or member["company_size"] in item["target_company_sizes"]
-    ) else 0
-    policy_type = WEIGHTS["policy_type"] if (
-        not item["policy_type"]
-        or _norm(item["policy_type"]) in {_norm(t) for t in member["subscribed_policy_types"]}
-    ) else 0
+    sizes = item["target_company_sizes"]
+    company_size = WEIGHTS["company_size"] if (sizes and member["company_size"] in sizes) else 0
+    policy_type = (
+        WEIGHTS["policy_type"]
+        if item["policy_type"]
+        and _norm(item["policy_type"]) in {_norm(t) for t in member["subscribed_policy_types"]}
+        else 0
+    )
     points = {
         "industry": industry,
         "qualification": qualification,
@@ -80,7 +88,8 @@ def _oracle(item: dict, member: dict) -> tuple[str, int, dict]:
         "company_size": company_size,
         "policy_type": policy_type,
     }
-    return "match", sum(points.values()), points
+    total = sum(points.values())
+    return ("below" if total < 60 else "match"), total, points
 
 
 def _band(score: int) -> str:
@@ -97,11 +106,13 @@ def test_expected_table_equals_the_independent_hand_computation():
     expected = json.loads((DATA / "expected_matches.json").read_text(encoding="utf-8"))
 
     for item in items:
-        matches, excluded = [], []
+        matches, excluded, below = [], [], 0
         for member in members:
             status, score, detail = _oracle(item, member)
             if status == "excluded":
                 excluded.append({"company_id": member["company_id"], "reason": detail["reason"]})
+            elif status == "below":
+                below += 1
             else:
                 matches.append(
                     {
@@ -118,6 +129,7 @@ def test_expected_table_equals_the_independent_hand_computation():
             (row["score"], row["relevance"]) for row in table["matches"]
         ]
         assert excluded == table["excluded"]
+        assert below == table["below_threshold"]
 
 
 def test_module_equals_the_independent_hand_computation():
@@ -130,6 +142,13 @@ def test_module_equals_the_independent_hand_computation():
 
     for item in items:
         result = match_members(item, members)
+        below = 0
+        for member in members:
+            status, expected_score, detail = _oracle(item_rows[item.item_id], by_id[member.company_id])
+            if status == "below":
+                below += 1
+        assert result.below_threshold == below, item.item_id
+
         for match in result.matches:
             status, expected_score, points = _oracle(item_rows[item.item_id], by_id[match.company_id])
             assert status == "match"

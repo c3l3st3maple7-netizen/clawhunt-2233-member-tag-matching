@@ -8,18 +8,18 @@
     ----------------------------
     total                  100
 
-A dimension the item does not constrain (no industry tags, no qualifications, no size
-list, no subscription type) awards its full points: the item states no requirement, so
-there is nothing a member can fail. Every dimension records what matched, so the review
-screen can explain a score without recomputing it.
+Points are awarded only for a hit, as the ticket's rule table states: a dimension the item
+does not constrain (no industry tags, no qualifications, no size list, no subscription
+type) has nothing to hit and therefore awards 0. An item can consequently reach 100 only
+when it constrains all five dimensions. Every dimension records what matched, so the
+review screen can explain a score without recomputing it.
 
 Tags are compared after whitespace and case normalisation (a CRM export may write
 " Software " or "HI_TECH"); the label recorded in ``matched_tags`` is the item's own
 spelling, which is what the reviewer checked.
 
-Relevance bands: score >= 85 high_relevance, score >= 60 suggested. Below 60 the
-member is still listed (the workbench shows it as low relevance) unless a filter above
-removed it.
+Relevance bands: score >= 85 high_relevance, score >= 60 suggested. A member below 60 is
+not a suggestion: it is counted as ``below_threshold`` and not returned in ``matches``.
 """
 
 from __future__ import annotations
@@ -54,11 +54,7 @@ def _matched_labels(required: tuple[str, ...], held: tuple[str, ...]) -> tuple[s
 def industry_hit(item: Item, member: Member) -> DimensionHit:
     if not item.industry_tags:
         return DimensionHit(
-            "industry",
-            WEIGHTS["industry"],
-            WEIGHTS["industry"],
-            (),
-            "item states no industry requirement",
+            "industry", 0, WEIGHTS["industry"], (), "item states no industry requirement: no hit"
         )
     matched = _matched_labels(item.industry_tags, member.industry_tags)
     points = WEIGHTS["industry"] if matched else 0
@@ -69,10 +65,10 @@ def qualification_hit(item: Item, member: Member) -> DimensionHit:
     if not item.required_qualifications:
         return DimensionHit(
             "qualification",
-            WEIGHTS["qualification"],
+            0,
             WEIGHTS["qualification"],
             (),
-            "item requires no qualification",
+            "item requires no qualification: no hit",
         )
     matched = _matched_labels(item.required_qualifications, member.qualifications)
     points = WEIGHTS["qualification"] if matched else 0
@@ -90,11 +86,7 @@ def region_hit(item: Item, member: Member) -> DimensionHit:
 def size_hit(item: Item, member: Member) -> DimensionHit:
     if not item.target_company_sizes:
         return DimensionHit(
-            "company_size",
-            WEIGHTS["company_size"],
-            WEIGHTS["company_size"],
-            (),
-            "item targets every size",
+            "company_size", 0, WEIGHTS["company_size"], (), "item targets no particular size: no hit"
         )
     matched = (member.company_size.value,) if member.company_size in item.target_company_sizes else ()
     points = WEIGHTS["company_size"] if matched else 0
@@ -104,11 +96,7 @@ def size_hit(item: Item, member: Member) -> DimensionHit:
 def policy_type_hit(item: Item, member: Member) -> DimensionHit:
     if not item.policy_type:
         return DimensionHit(
-            "policy_type",
-            WEIGHTS["policy_type"],
-            WEIGHTS["policy_type"],
-            (),
-            "item states no policy type",
+            "policy_type", 0, WEIGHTS["policy_type"], (), "item states no policy type: no hit"
         )
     wanted = normalize_tag(item.policy_type)
     subscribed = {normalize_tag(tag) for tag in member.subscribed_policy_types}

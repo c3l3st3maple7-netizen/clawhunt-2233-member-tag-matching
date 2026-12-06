@@ -71,16 +71,25 @@ def test_each_missed_dimension_costs_its_weight():
     }
 
 
-def test_dimension_without_a_requirement_awards_full_points():
+def test_dimension_without_a_requirement_awards_no_points():
+    """Points are for a hit; an unconstrained dimension has nothing to hit."""
     total, hits = score(
         _item(industry_tags=(), required_qualifications=(), target_company_sizes=(), policy_type=""),
         _member(),
     )
-    assert total == 100
+    assert total == 20  # region is the only constrained dimension left
+    points = {h.dimension: h.points for h in hits}
+    assert points == {
+        "industry": 0,
+        "qualification": 0,
+        "region": 20,
+        "company_size": 0,
+        "policy_type": 0,
+    }
     notes = {h.dimension: h.note for h in hits}
     assert notes["industry"].startswith("item states no industry requirement")
     assert notes["qualification"].startswith("item requires no qualification")
-    assert notes["company_size"].startswith("item targets every size")
+    assert notes["company_size"].startswith("item targets no particular size")
 
 
 def test_relevance_bands():
@@ -124,7 +133,8 @@ def test_the_cap_keeps_the_highest_scores(item_by_id):
         _member(company_id="HIGH", industry_tags=("software",)),
     ]
     result = match_members(_item(), members)
-    assert [(m.company_id, m.score) for m in result.matches] == [("HIGH", 100), ("LOW", 55)]
+    assert [(m.company_id, m.score) for m in result.matches] == [("HIGH", 100)]
+    assert result.below_threshold == 1
 
 
 def test_no_members_is_not_an_error():
@@ -132,20 +142,21 @@ def test_no_members_is_not_an_error():
     assert result.matches == [] and result.excluded == [] and result.truncated == 0
 
 
-def test_suggested_contains_high_relevance_and_low_is_separate(item_by_id, members):
+def test_suggested_contains_high_relevance(item_by_id, members):
     result = match_members(item_by_id["I01"], members)
     # Every match on I01 is high relevance; a caller asking for the suggested list must
     # still receive them (>= 60 includes >= 85).
     assert [m.company_id for m in result.suggested] == ["M01", "M10", "M06"]
     assert {m.company_id for m in result.high_relevance} == {"M01", "M10", "M06"}
-    assert result.low_relevance == []
 
 
-def test_a_low_score_is_kept_and_labelled_low():
+def test_a_member_below_sixty_is_counted_not_returned():
     member = _member(industry_tags=("trade",), subscribed_policy_types=())
     result = match_members(_item(), [member])
-    assert [(m.score, m.relevance) for m in result.matches] == [(55, "low")]
-    assert result.low_relevance and result.suggested == []
+    assert result.matches == []
+    assert result.suggested == [] and result.high_relevance == []
+    assert result.below_threshold == 1
+    assert relevance(55) == "low"  # the band still exists for direct scoring callers
 
 
 def test_tags_compare_case_and_whitespace_insensitively():

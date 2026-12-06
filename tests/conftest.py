@@ -52,6 +52,7 @@ def project(result) -> dict:
             for m in result.matches
         ],
         "excluded": [{"company_id": e.company_id, "reason": e.reason.value} for e in result.excluded],
+        "below_threshold": result.below_threshold,
     }
 
 
